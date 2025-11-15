@@ -6,5 +6,5 @@ struct EncapsulatedTexture : Loadable, Texture {
 	const char *m_data;
 
 	void receiveData(const char*) override;
-	void asyncCreate() override;
+	void asyncCreate(void*) override;
 };

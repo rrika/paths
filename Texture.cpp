@@ -1,5 +1,5 @@
 #include "Texture.h"
 
-void Texture::asyncCreate() {
+void Texture::asyncCreate(void*) {
 	//
 }
