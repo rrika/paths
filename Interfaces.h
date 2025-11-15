@@ -6,10 +6,10 @@ struct Loadable {
 };
 
 struct AsyncCreate {
-	void asyncRequest() {
-		asyncCreate();
+	void asyncRequest(void *arg) {
+		asyncCreate(arg);
 	}
-	virtual void asyncCreate() = 0;
+	virtual void asyncCreate(void *arg) = 0;
 };
 
 struct TextureDesc {

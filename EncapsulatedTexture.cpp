@@ -21,7 +21,7 @@ void EncapsulatedTexture::receiveData(const char *data) {
 	);
 }
 
-void EncapsulatedTexture::asyncCreate() {
-	Texture::asyncCreate();
+void EncapsulatedTexture::asyncCreate(void *arg) {
+	Texture::asyncCreate(arg);
 	delete[] m_dataByMip;
 }
