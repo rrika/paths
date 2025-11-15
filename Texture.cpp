@@ -1,5 +1,16 @@
 #include "Texture.h"
 
+void Texture::createTexture(char w, char h, char mipLevels, const char **dataByMip) {
+	if (!m_handle) {
+		m_width = w;
+		m_height = h;
+		m_mipLevels = mipLevels;
+		m_dataByMip = dataByMip;
+
+		asyncRequest();
+	}
+}
+
 void Texture::asyncCreate() {
 	TextureDesc desc;
 	desc.w = m_width;

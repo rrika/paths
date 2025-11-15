@@ -9,5 +9,7 @@ struct Texture : AsyncCreate {
 
 	const char **m_dataByMip; // HACK: moved from EncapsulatedTexture
 
+	void createTexture(char w, char h, char mipLevels, const char **dataByMip);
+
 	void asyncCreate() override;
 };
