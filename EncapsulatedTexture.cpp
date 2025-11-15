@@ -16,7 +16,8 @@ void EncapsulatedTexture::receiveData(const char *data) {
 	createTexture(
 		width,
 		height,
-		mipLevels
+		mipLevels,
+		m_dataByMip
 	);
 }
 
