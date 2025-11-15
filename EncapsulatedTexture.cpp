@@ -5,13 +5,19 @@ void EncapsulatedTexture::receiveData(const char *data) {
 	m_width = m_data[0];
 	m_height = m_data[1];
 	m_mipLevels = m_data[2];
+	data += 3;
 
-	asyncRequest((void*)data);
+	m_dataByMip = new const char*[m_mipLevels];
+	for (int lv = 0; lv < m_mipLevels; lv++) {
+		m_dataByMip[lv] = data;
+		data += (m_width >> lv) * (m_height >> lv);
+	}
+
+	asyncRequest((void*)m_dataByMip);
 }
 
 void EncapsulatedTexture::asyncCreate(void *arg) {
-	auto *data = (const char*)arg;
-	data += 3;
+	auto **dataByMip = (const char**)arg;
 
 	TextureDesc desc;
 	desc.w = m_width;
@@ -21,10 +27,10 @@ void EncapsulatedTexture::asyncCreate(void *arg) {
 	auto *mips = new SubresourceData[m_mipLevels];
 	for (int lv = 0; lv < m_mipLevels; lv++) {
 		size_t size = (m_width >> lv) * (m_height >> lv);
-		mips[lv] = { data, size };
-		data += size;
+		mips[lv] = { dataByMip[lv], size };
 	}
 
 	m_handle = uploadTexture(desc, mips);
 	delete[] mips;
+	delete[] m_dataByMip;
 }
