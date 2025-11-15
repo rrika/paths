@@ -1,8 +1,7 @@
 #include "Texture.h"
 
 void Texture::asyncCreate(void *arg) {
-	auto *data = (const char*)arg;
-	data += 3;
+	auto **dataByMip = (const char**)arg;
 
 	TextureDesc desc;
 	desc.w = m_width;
@@ -12,8 +11,7 @@ void Texture::asyncCreate(void *arg) {
 	auto *mips = new SubresourceData[m_mipLevels];
 	for (int lv = 0; lv < m_mipLevels; lv++) {
 		size_t size = (m_width >> lv) * (m_height >> lv);
-		mips[lv] = { data, size };
-		data += size;
+		mips[lv] = { dataByMip[lv], size };
 	}
 
 	m_handle = uploadTexture(desc, mips);
