@@ -2,14 +2,16 @@
 
 void EncapsulatedTexture::receiveData(const char *data) {
 	m_data = data;
-	asyncRequest(nullptr);
+	asyncRequest((void*)data);
 }
 
-void EncapsulatedTexture::asyncCreate(void*) {
-	m_width = m_data[0];
-	m_height = m_data[1];
-	m_mipLevels = m_data[2];
-	const char *data = m_data+3;
+void EncapsulatedTexture::asyncCreate(void *arg) {
+	auto *data = (const char*)arg;
+
+	m_width = data[0];
+	m_height = data[1];
+	m_mipLevels = data[2];
+	data += 3;
 
 	TextureDesc desc;
 	desc.w = m_width;
