@@ -7,5 +7,7 @@ struct Texture : AsyncCreate {
 	char m_mipLevels;
 	void *m_handle = nullptr;
 
+	void createTexture(char w, char h, char mipLevels, const char **dataByMip);
+
 	void asyncCreate(void*) override;
 };
